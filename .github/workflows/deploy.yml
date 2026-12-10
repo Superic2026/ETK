@@ -43,10 +43,21 @@ jobs:
           assert sum(len(s['lessons']) for m in json.load(open('modules.json')) for s in m['stages']) >= 180
           assert 'globalSearch' in (p/'index.html').read_text()
           PY
-          git rev-parse HEAD > _site/version.txt
+          cp version.txt release-check.html _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify live website independently
+        run: |
+          base=https://superic2026.github.io/ETK
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 20 "$base/version.txt?check=$GITHUB_RUN_ID" -o /tmp/etk-version && cmp version.txt /tmp/etk-version && curl -fsSL --max-time 20 "$base/index.html?check=$GITHUB_RUN_ID" -o /tmp/etk-index && grep -q 'globalSearch' /tmp/etk-index && curl -fsSL --max-time 20 "$base/modules.json?check=$GITHUB_RUN_ID" -o /tmp/etk-modules && cmp modules.json /tmp/etk-modules; then
+              echo 'Public website verified'; exit 0
+            fi
+            sleep 15
+          done
+          echo 'Deployment API succeeded but public website verification failed'
+          exit 1
