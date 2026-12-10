@@ -1,0 +1,52 @@
+name: Publish ETK website
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'DEVELOPMENT.md'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Generate lesson audio']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: etk-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Validate and stage public files
+        run: |
+          mkdir -p _site/audio
+          cp index.html sw.js manifest.webmanifest icon.svg courses.json articles.json modules.json knowledge-index.json audio-map.json _site/
+          python - <<'PY'
+          import json,pathlib,shutil
+          p=pathlib.Path('_site')
+          m=json.load(open('audio-map.json'))
+          for k,v in m.items():
+              if k.startswith('meta|'): continue
+              assert v.startswith('audio/') and pathlib.Path(v).is_file(), (k,v)
+              shutil.copy2(v,p/v)
+          assert sum(len(s['lessons']) for m in json.load(open('modules.json')) for s in m['stages']) >= 180
+          assert 'globalSearch' in (p/'index.html').read_text()
+          PY
+          git rev-parse HEAD > _site/version.txt
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
