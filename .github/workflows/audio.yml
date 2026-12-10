@@ -4,7 +4,11 @@ on:
   push:
     paths:
       - courses.json
+      - articles.json
       - .github/workflows/audio.yml
+concurrency:
+  group: etk-audio
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -37,12 +41,21 @@ jobs:
                       voices[voice].synthesize_wav(text,wav)
                   subprocess.run(['ffmpeg','-loglevel','error','-y','-i','/tmp/etk.wav','-codec:a','libmp3lame','-b:a','96k',str(dest)],check=True)
               return 'audio/'+name
-          result={}
+          result={'meta|voice':'Piper 神经网络语音'}
+          accents=[('en-US','en_US-lessac-medium'),('en-GB','en_GB-alan-medium')]
           for course in json.load(open('courses.json')):
               for w in course['words']:
                   for text in [w[0],w[3]]+w[4:5]:
                       for lang,voice in [('en-US','en_US-lessac-medium'),('en-GB','en_GB-alan-medium')]:
                           result[lang+'|'+text]=make(text,voice)
+          for article in json.load(open('articles.json')):
+              for en,zh in article:
+                  for lang,voice in accents:
+                      result[lang+'|'+en]=make(en,voice)
+          for course in json.load(open('courses.json')):
+              for lang,voice in accents:
+                  text=' '.join('. '.join([w[0],w[3]]+w[4:5])+'.' for w in course['words'][:20])
+                  result['drive|'+str(course['day'])+'|'+lang]=make(text,voice)
           json.dump(result,open('audio-map.json','w'),ensure_ascii=False)
           PY
       - run: |
@@ -50,5 +63,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add audio audio-map.json
           git diff --cached --quiet || git commit -m "Generate neural voice lesson MP3 files"
-          git pull --rebase origin main
-          git push origin main
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
