@@ -15,24 +15,33 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install piper-tts==1.3.0
+          python -m piper.download_voices en_US-lessac-medium en_GB-alan-medium --download-dir /tmp
       - name: Generate audio
         run: |
           python3 - <<'PY'
-          import json, pathlib, subprocess, hashlib
+          import json, pathlib, subprocess, hashlib, wave
+          from piper import PiperVoice
+          voices={v:PiperVoice.load('/tmp/'+v+'.onnx') for v in ['en_US-lessac-medium','en_GB-alan-medium']}
           out=pathlib.Path('audio'); out.mkdir(exist_ok=True)
           def make(text, voice):
-              name=hashlib.sha256((voice+'|'+text).encode()).hexdigest()[:24]+'.mp3'
+              name=hashlib.sha256(('neural-v1|'+voice+'|'+text).encode()).hexdigest()[:24]+'.mp3'
               dest=out/name
               if not dest.exists():
-                  subprocess.run(['espeak-ng','-v',voice,'-s','145','-w','/tmp/etk.wav',text],check=True)
-                  subprocess.run(['ffmpeg','-loglevel','error','-y','-i','/tmp/etk.wav','-codec:a','libmp3lame','-b:a','48k',str(dest)],check=True)
+                  with wave.open('/tmp/etk.wav','wb') as wav:
+                      voices[voice].synthesize_wav(text,wav)
+                  subprocess.run(['ffmpeg','-loglevel','error','-y','-i','/tmp/etk.wav','-codec:a','libmp3lame','-b:a','96k',str(dest)],check=True)
               return 'audio/'+name
           result={}
           for course in json.load(open('courses.json')):
               for w in course['words']:
                   for text in [w[0],w[3]]+w[4:5]:
-                      for lang,voice in [('en-US','en-us'),('en-GB','en-gb')]:
+                      for lang,voice in [('en-US','en_US-lessac-medium'),('en-GB','en_GB-alan-medium')]:
                           result[lang+'|'+text]=make(text,voice)
           json.dump(result,open('audio-map.json','w'),ensure_ascii=False)
           PY
@@ -40,6 +49,6 @@ jobs:
           git config user.name 'ETK audio bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add audio audio-map.json
-          git diff --cached --quiet || git commit -m "Generate lesson MP3 files"
+          git diff --cached --quiet || git commit -m "Generate neural voice lesson MP3 files"
           git pull --rebase origin main
           git push origin main
