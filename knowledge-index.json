@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "module": "energy",
+    "day": 1,
+    "title": "能源是什么及其人类文明价值",
+    "paragraphs": [
+      {
+        "zh": "能源不是某一种物质，而是人类能够利用来做功、供热或驱动过程的资源与能量载体。能量是描述物理系统状态的量；能源则强调这种能量能否被获取、转换和使用。太阳辐射、煤炭、天然气、风和水流都可以成为能源，但它们的可利用程度取决于技术、地点、时间和成本。",
+        "en": "Energy resources are not a single substance but resources and carriers that humans can use to perform work, provide heat or drive processes. Energy is a physical quantity describing a system, whereas an energy resource emphasizes whether that energy can be accessed, converted and used. Solar radiation, coal, natural gas, wind and flowing water can all serve as energy resources, but their usefulness depends on technology, location, timing and cost."
+      },
+      {
+        "zh": "人类文明的演进可以从能源转换能力来理解。农业社会主要利用太阳能经植物转化形成的食物，以及人力、畜力、水力和风力。工业革命使煤炭的化学能通过蒸汽机转化成机械功，工厂生产不再完全依赖河流位置和季节。石油推动交通运输的发展，而电气化使不同能源能够通过统一的电力网络服务于大量不同的设备。能源并非文明发展的唯一原因，制度、科学、资本和贸易同样重要。",
+        "en": "The evolution of civilization can be understood partly through improvements in energy conversion. Agricultural societies relied heavily on food derived from solar energy through plants, as well as human labor, animal power, water and wind. During the Industrial Revolution, steam engines converted the chemical energy of coal into mechanical work, reducing factories' dependence on river locations and seasons. Oil transformed transportation, while electrification enabled diverse energy sources to serve many types of equipment through a common power network. Energy was not the sole driver of civilization; institutions, science, capital and trade also mattered."
+      },
+      {
+        "zh": "电力的特殊性在于它通常属于二次能源：需要将其他形式的能量转化为电能。光伏组件将光能直接转换为电能，风机将风的动能转换为机械能再发电，燃气电站则利用燃料释放的热能驱动发电设备。电力随后通过电网输送，最终转化为照明、动力、热量或信息处理能力。",
+        "en": "Electricity is distinctive because it is generally a secondary energy carrier produced by converting other forms of energy. Photovoltaic modules convert sunlight directly into electricity, wind turbines convert kinetic energy into mechanical energy and then electricity, and gas-fired plants use heat released by fuel to drive generating equipment. Electricity is then transmitted through networks and converted into lighting, motion, heat or information-processing capability."
+      },
+      {
+        "zh": "能源系统不仅要有足够的总能量，还必须在正确的时间、地点以合适的功率提供能量。例如，一座额定功率1 MW的光伏电站，如果一天等效满功率运行4小时，将产生约4 MWh电量。但这并不意味着它能够在夜间持续提供1 MW功率。年发电量与任一时刻的供电能力是两个不同的指标。",
+        "en": "An energy system needs not only sufficient total energy but also the ability to deliver it at the right time, place and power level. For example, a solar plant rated at 1 MW produces approximately 4 MWh if it operates for four equivalent full-power hours in a day. This does not mean it can continuously supply 1 MW at night. Annual energy production and the ability to supply power at a particular moment are different measures."
+      },
+      {
+        "zh": "储能不创造能量，而是把能量从一个时段转移到另一个时段。假设电池系统充入2 MWh，往返效率为90%，在相同计量边界下可回收约1.8 MWh电量，其余主要表现为转换和运行损耗。储能的经济价值来自供需在时间上的差异、备用能力及其他电网服务，而不是凭空增加发电量。",
+        "en": "Storage does not create energy; it shifts energy from one period to another. Suppose a battery system receives 2 MWh and has a round-trip efficiency of 90 percent. At the same measurement boundary, approximately 1.8 MWh can be recovered, with the remainder largely attributable to conversion and operating losses. The economic value of storage comes from differences in supply and demand over time, backup capability and other grid services, rather than creating additional generation."
+      },
+      {
+        "zh": "从商业角度看，一个能源项目存在三条相互关联的链路。能量流描述电力如何在光伏、逆变器、储能、负荷和电网之间流动；信息流描述电表、BMS、PCS和EMS之间如何交换状态与指令；资金流描述设备投资、电费、售电收入和运维成本。EMS的价值在于利用信息协调能量流，在安全和设备约束下改善经济结果。",
+        "en": "From a business perspective, an energy project contains three interconnected flows. Energy flow describes how electricity moves among solar generation, inverters, storage, loads and the grid. Information flow describes how meters, BMS, PCS and EMS exchange states and commands. Financial flow covers equipment investment, electricity bills, sales revenue and operating costs. An EMS uses information to coordinate energy flows and improve economic outcomes within safety and equipment constraints."
+      },
+      {
+        "zh": "思考案例：某工厂白天有光伏余电，晚上仍需从电网购电。是否应配置储能，不能只看电池价格，还要了解发电和负荷曲线、购售电价格、并网限制、效率、衰减以及投资运维成本。这个案例贯穿后续课程：从能量与功率基础，到设备选型、系统集成，再到市场交易和项目收益。",
+        "en": "Consider a factory with surplus solar generation during the day that still buys electricity at night. Whether to install storage cannot be determined by battery price alone. Generation and load profiles, purchase and export prices, grid connection limits, efficiency, degradation, investment and operating costs must all be considered. This example connects later lessons on energy and power, equipment selection, system integration, market trading and project economics."
+      },
+      {
+        "zh": "今日回顾（可选）：能源与电力有什么区别？为什么4 MWh发电量不等于全天可提供1 MW功率？储能为什么有价值却不创造能量？试着用能量流、信息流、资金流描述一个光储项目。",
+        "en": "Optional review: What is the difference between energy resources and electricity? Why does 4 MWh of generation not mean that 1 MW is available throughout the day? Why is storage valuable even though it does not create energy? Try describing a solar-plus-storage project through energy, information and financial flows."
+      }
+    ],
+    "terms": [
+      {
+        "en": "energy resource",
+        "zh": "能源资源"
+      },
+      {
+        "en": "energy carrier",
+        "zh": "能量载体"
+      },
+      {
+        "en": "primary energy",
+        "zh": "一次能源"
+      },
+      {
+        "en": "secondary energy",
+        "zh": "二次能源"
+      },
+      {
+        "en": "energy conversion",
+        "zh": "能源转换"
+      },
+      {
+        "en": "mechanical work",
+        "zh": "机械功"
+      },
+      {
+        "en": "electrification",
+        "zh": "电气化"
+      },
+      {
+        "en": "power",
+        "zh": "功率"
+      },
+      {
+        "en": "energy",
+        "zh": "能量、电量（视语境）"
+      },
+      {
+        "en": "rated power",
+        "zh": "额定功率"
+      },
+      {
+        "en": "generation",
+        "zh": "发电"
+      },
+      {
+        "en": "load profile",
+        "zh": "负荷曲线"
+      },
+      {
+        "en": "round-trip efficiency",
+        "zh": "往返效率"
+      },
+      {
+        "en": "energy storage",
+        "zh": "储能"
+      },
+      {
+        "en": "grid connection",
+        "zh": "并网"
+      },
+      {
+        "en": "degradation",
+        "zh": "衰减"
+      },
+      {
+        "en": "operating cost",
+        "zh": "运营成本"
+      }
+    ],
+    "sources": [],
+    "status": "introductory",
+    "note": "基础原理导读；市场及法规课程另行核实资料。"
+  }
+]
