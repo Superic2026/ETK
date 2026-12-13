@@ -5,53 +5,191 @@
     "title": "现代能源系统：从发电设备到能源运营",
     "paragraphs": [
       {
-        "zh": "现代能源系统由能源与负荷、转换与储存、电网、信息控制、市场经营五层组成。光伏产生直流电，逆变器将其转换为交流电；储能通过PCS双向转换，BMS负责电池安全边界，EMS负责协调运行。",
-        "en": "Modern energy systems comprise five layers: resources and loads, conversion and storage, networks, information and control, and markets. PV generates DC electricity; inverters convert it to AC. A bidirectional PCS connects storage, while the BMS manages battery safety limits and the EMS coordinates operation.",
-        "heading": "现代能源系统的五个层次",
-        "diagram": [
-          "能源资源与用电负荷",
-          "能量转换与储存",
-          "输配电网络",
-          "信息采集与控制",
-          "市场与商业运营"
+        "heading": "01｜为什么有了光伏，还需要储能和电网？",
+        "zh": "假设一家工厂每天消耗4000度电，屋顶光伏一天也能发4000度电。是不是意味着工厂不再需要购买电力？答案取决于每个时刻的供需关系，而不是一天的总量。工厂可能在夜间生产，光伏却集中在中午发电；即使白天，云层经过也会改变输出。电力系统必须同时解决三个问题：能量够不够、功率跟不跟得上、能量能不能送到需要它的地方。",
+        "subsections": [
+          {
+            "title": "从年度电量到实时功率",
+            "text": "传统能源统计习惯用吨煤、桶油、年度发电量衡量供给，但电力工程必须把时间维度加进去。1MW代表某一时刻的功率，1MWh代表以1MW持续一小时所转移的能量。一个1MW光伏站即使一天发出4MWh，也不能保证任意时刻输出1MW。电网的调度、设备的选型和储能的收益计算，都必须明确时间尺度。"
+          }
         ],
-        "caption": "图1｜能源系统的五层分析框架（非电气接线图）"
+        "insight": "本课主线：能量解决总量，功率解决瞬时需求，网络解决空间，控制解决协调，市场解决价值。",
+        "table": [
+          [
+            "问题",
+            "工程指标",
+            "主要解决手段"
+          ],
+          [
+            "总量够不够",
+            "MWh",
+            "发电、储能容量"
+          ],
+          [
+            "瞬时够不够",
+            "MW",
+            "可调电源、PCS、需求响应"
+          ],
+          [
+            "能否送达",
+            "电压、电流、线路容量",
+            "输配电、变压器"
+          ],
+          [
+            "如何协调",
+            "测量、预测、设定值",
+            "EMS、调度"
+          ],
+          [
+            "是否赚钱",
+            "价格、成本、合同",
+            "交易与运营"
+          ]
+        ]
       },
       {
-        "zh": "能源不是某一种物质，而是人类能够利用来做功、供热或驱动过程的资源与能量载体。能量是描述物理系统状态的量；能源则强调这种能量能否被获取、转换和使用。太阳辐射、煤炭、天然气、风和水流都可以成为能源，但它们的可利用程度取决于技术、地点、时间和成本。",
-        "en": "Energy resources are not a single substance but resources and carriers that humans can use to perform work, provide heat or drive processes. Energy is a physical quantity describing a system, whereas an energy resource emphasizes whether that energy can be accessed, converted and used. Solar radiation, coal, natural gas, wind and flowing water can all serve as energy resources, but their usefulness depends on technology, location, timing and cost."
+        "heading": "02｜从一次能源到用户：理解转换链条",
+        "zh": "煤炭、天然气、太阳辐射和风是不同形式的能源资源。电能不是凭空出现的，而是由转换设备产生，再经过网络输送给负荷。燃气轮机把燃料的化学能经热能和机械能转换成电能；光伏组件通过光伏效应直接产生直流电；风机通过叶轮获得机械能，再由发电机转换。用户侧电动机、照明、热泵和服务器又将电能转化为所需服务。每次转换都可能产生损耗。",
+        "diagram": [
+          "一次能源：太阳、风、燃料",
+          "转换：光伏组件、风机、发电机",
+          "电力网络：升压、输电、配电",
+          "终端设备：电机、热泵、照明、计算"
+        ],
+        "caption": "图1｜能源转换链，箭头表示能量传递而非实际接线",
+        "subsections": [
+          {
+            "title": "为什么电气化能够改变能源产业？",
+            "text": "电力是一种便于输送和控制的二次能源。电动汽车、热泵和工业电机使原先直接消耗燃料的活动可以由电网供能。但电气化同时改变负荷曲线：大量汽车在下班后同时充电，会形成新的局部峰值。因此新增电量需求与新增电网容量需求不能混为一谈。"
+          }
+        ]
       },
       {
-        "zh": "人类文明的演进可以从能源转换能力来理解。农业社会主要利用太阳能经植物转化形成的食物，以及人力、畜力、水力和风力。工业革命使煤炭的化学能通过蒸汽机转化成机械功，工厂生产不再完全依赖河流位置和季节。石油推动交通运输的发展，而电气化使不同能源能够通过统一的电力网络服务于大量不同的设备。能源并非文明发展的唯一原因，制度、科学、资本和贸易同样重要。",
-        "en": "The evolution of civilization can be understood partly through improvements in energy conversion. Agricultural societies relied heavily on food derived from solar energy through plants, as well as human labor, animal power, water and wind. During the Industrial Revolution, steam engines converted the chemical energy of coal into mechanical work, reducing factories' dependence on river locations and seasons. Oil transformed transportation, while electrification enabled diverse energy sources to serve many types of equipment through a common power network. Energy was not the sole driver of civilization; institutions, science, capital and trade also mattered."
+        "heading": "03｜现代电力系统的五层结构",
+        "zh": "分析一个新能源项目时，可以从五个层次逐步拆解。第一层是资源与负荷，回答哪里产生电、哪里消耗电；第二层是转换与储存，回答直流与交流如何转换、能量如何跨时间转移；第三层是电网，回答设备如何连接及容量是否允许；第四层是信息与控制，回答谁测量、谁决策、谁执行；第五层是市场与商业，回答电量、容量及服务如何计价。五层不是串联的电气设备，而是观察同一个系统的不同视角。",
+        "subsections": [
+          {
+            "title": "以工商业光储为例",
+            "text": "500kWp光伏组件接入光伏逆变器，500kW/2MWh储能通过双向PCS接入交流母线，工厂负荷和电网也连接至该母线。EMS读取并网点电表、光伏输出、电池SOC和PCS可用功率，根据防逆流要求、电价及负荷预测计算充放电指令。BMS负责电池安全限制，PCS执行功率转换，断路器和保护装置负责故障隔离。EMS不能越过这些设备的安全边界。"
+          }
+        ],
+        "diagram": [
+          "市场：电价、合同、调度要求",
+          "EMS：预测、优化、功率指令",
+          "电表／BMS／PCS：测量与执行",
+          "交流母线：光伏、储能、负荷、电网"
+        ],
+        "caption": "图2｜信息与控制层级示意，非单线图",
+        "table": [
+          [
+            "设备",
+            "主要职责",
+            "不能替代"
+          ],
+          [
+            "BMS",
+            "电池状态及安全限制",
+            "站级经济优化"
+          ],
+          [
+            "PCS",
+            "交直流双向转换",
+            "电池安全管理"
+          ],
+          [
+            "EMS",
+            "站级协调及优化",
+            "独立继电保护"
+          ],
+          [
+            "电表",
+            "测量功率及电量",
+            "控制执行"
+          ]
+        ]
       },
       {
-        "zh": "电力的特殊性在于它通常属于二次能源：需要将其他形式的能量转化为电能。光伏组件将光能直接转换为电能，风机将风的动能转换为机械能再发电，燃气电站则利用燃料释放的热能驱动发电设备。电力随后通过电网输送，最终转化为照明、动力、热量或信息处理能力。",
-        "en": "Electricity is distinctive because it is generally a secondary energy carrier produced by converting other forms of energy. Photovoltaic modules convert sunlight directly into electricity, wind turbines convert kinetic energy into mechanical energy and then electricity, and gas-fired plants use heat released by fuel to drive generating equipment. Electricity is then transmitted through networks and converted into lighting, motion, heat or information-processing capability."
+        "heading": "04｜用一条负荷曲线理解储能",
+        "zh": "假设工厂负荷恒定为300kW，中午光伏输出500kW，傍晚光伏输出降至50kW。若忽略损耗，中午多余200kW，傍晚缺少250kW。没有储能时，多余电量只能外送或限发，缺额由电网补充。储能可以在中午吸收剩余功率，在傍晚释放，但其功率和容量必须分别满足需求。",
+        "table": [
+          [
+            "时段",
+            "光伏",
+            "负荷",
+            "储能动作",
+            "电网净购电"
+          ],
+          [
+            "中午",
+            "500kW",
+            "300kW",
+            "充电200kW",
+            "0"
+          ],
+          [
+            "傍晚",
+            "50kW",
+            "300kW",
+            "放电250kW",
+            "0"
+          ],
+          [
+            "夜间",
+            "0",
+            "300kW",
+            "停止",
+            "300kW"
+          ]
+        ],
+        "subsections": [
+          {
+            "title": "功率与容量如何匹配",
+            "text": "如果希望傍晚连续4小时补足250kW，交流侧需要交付1000kWh。若放电效率为95%，电池需要释放约1053kWh；若允许使用的SOC窗口为80%，则名义容量至少约1316kWh，尚未考虑老化和备用余量。PCS至少需要支持250kW持续有功输出，还要核实无功需求和环境降额。这里的参数只是教学假设，不是具体产品选型结论。"
+          }
+        ],
+        "insight": "储能不是发电资源的简单替代品。它主要改变能量的可用时间和功率响应能力，且存在损耗与容量约束。"
       },
       {
-        "zh": "能源系统不仅要有足够的总能量，还必须在正确的时间、地点以合适的功率提供能量。例如，一座额定功率1 MW的光伏电站，如果一天等效满功率运行4小时，将产生约4 MWh电量。但这并不意味着它能够在夜间持续提供1 MW功率。年发电量与任一时刻的供电能力是两个不同的指标。",
-        "en": "An energy system needs not only sufficient total energy but also the ability to deliver it at the right time, place and power level. For example, a solar plant rated at 1 MW produces approximately 4 MWh if it operates for four equivalent full-power hours in a day. This does not mean it can continuously supply 1 MW at night. Annual energy production and the ability to supply power at a particular moment are different measures."
+        "heading": "05｜从设备到商业：为什么同样的电量价值不同？",
+        "zh": "假设一个储能站在低价时段以20欧元/MWh购入2MWh，交流侧往返效率为90%，高价时段以150欧元/MWh售出1.8MWh。购电成本40欧元，售电收入270欧元，单次能源价差毛收益230欧元。如果一年完成300次相同循环，则为69000欧元。这个结果不是净利润，也不是市场预测。实际还需考虑电网费用、交易费用、辅助用电、衰减、运维、税费和融资。",
+        "subsections": [
+          {
+            "title": "为什么EMS不是一个简单的定时开关？",
+            "text": "低价时段未必足够长，电池未必有足够SOC空间，并网点可能限制充电功率，电价预测也可能出错。EMS需要在约束条件下安排每个时段的功率，并根据实际运行反馈修正计划。若同时参与调频等服务，还必须保留相应的功率和能量余量，不能把同一份能力重复出售。"
+          }
+        ],
+        "table": [
+          [
+            "项目",
+            "计算"
+          ],
+          [
+            "购电",
+            "2×20＝40欧元"
+          ],
+          [
+            "售电",
+            "1.8×150＝270欧元"
+          ],
+          [
+            "能源价差毛收益",
+            "270−40＝230欧元"
+          ],
+          [
+            "假设300次",
+            "69000欧元"
+          ]
+        ]
       },
       {
-        "zh": "储能不创造能量，而是把能量从一个时段转移到另一个时段。假设电池系统充入2 MWh，往返效率为90%，在相同计量边界下可回收约1.8 MWh电量，其余主要表现为转换和运行损耗。储能的经济价值来自供需在时间上的差异、备用能力及其他电网服务，而不是凭空增加发电量。",
-        "en": "Storage does not create energy; it shifts energy from one period to another. Suppose a battery system receives 2 MWh and has a round-trip efficiency of 90 percent. At the same measurement boundary, approximately 1.8 MWh can be recovered, with the remainder largely attributable to conversion and operating losses. The economic value of storage comes from differences in supply and demand over time, backup capability and other grid services, rather than creating additional generation."
-      },
-      {
-        "zh": "从商业角度看，一个能源项目存在三条相互关联的链路。能量流描述电力如何在光伏、逆变器、储能、负荷和电网之间流动；信息流描述电表、BMS、PCS和EMS之间如何交换状态与指令；资金流描述设备投资、电费、售电收入和运维成本。EMS的价值在于利用信息协调能量流，在安全和设备约束下改善经济结果。",
-        "en": "From a business perspective, an energy project contains three interconnected flows. Energy flow describes how electricity moves among solar generation, inverters, storage, loads and the grid. Information flow describes how meters, BMS, PCS and EMS exchange states and commands. Financial flow covers equipment investment, electricity bills, sales revenue and operating costs. An EMS uses information to coordinate energy flows and improve economic outcomes within safety and equipment constraints."
-      },
-      {
-        "zh": "思考案例：某工厂白天有光伏余电，晚上仍需从电网购电。是否应配置储能，不能只看电池价格，还要了解发电和负荷曲线、购售电价格、并网限制、效率、衰减以及投资运维成本。这个案例贯穿后续课程：从能量与功率基础，到设备选型、系统集成，再到市场交易和项目收益。",
-        "en": "Consider a factory with surplus solar generation during the day that still buys electricity at night. Whether to install storage cannot be determined by battery price alone. Generation and load profiles, purchase and export prices, grid connection limits, efficiency, degradation, investment and operating costs must all be considered. This example connects later lessons on energy and power, equipment selection, system integration, market trading and project economics."
-      },
-      {
-        "zh": "今日回顾（可选）：能源与电力有什么区别？为什么4 MWh发电量不等于全天可提供1 MW功率？储能为什么有价值却不创造能量？试着用能量流、信息流、资金流描述一个光储项目。",
-        "en": "Optional review: What is the difference between energy resources and electricity? Why does 4 MWh of generation not mean that 1 MW is available throughout the day? Why is storage valuable even though it does not create energy? Try describing a solar-plus-storage project through energy, information and financial flows."
-      },
-      {
-        "zh": "案例：假设储能从交流侧充入2 MWh，往返效率90%，以20欧元/MWh买入、150欧元/MWh卖出，则毛收益为1.8×150−2×20＝230欧元，不含其他成本。",
-        "en": "Example: assuming 2 MWh of AC charging energy, 90% round-trip efficiency, a purchase price of EUR 20/MWh and a sale price of EUR 150/MWh, gross proceeds net of energy purchases are EUR 230, excluding other costs."
+        "heading": "06｜把知识转化为项目判断能力",
+        "zh": "面对客户提出的光储项目，不要先问要买多少电池，而要先确定目标：降低购电成本、防逆流、削峰、备用供电还是参与市场？然后索取负荷曲线、光伏出力、并网容量、电价及合同、单线图和设备接口资料。不同目标决定不同的功率与容量比例，也决定EMS功能。住宅储能、工商业储能和独立电网侧储能的基本物理原理相同，但控制边界、经济目标及工程要求不同。",
+        "subsections": [
+          {
+            "title": "本课掌握标准",
+            "text": "能够独立解释MW与MWh的区别；能够画出光伏、储能、电网与负荷的基本关系；能够区分BMS、PCS、EMS的职责；能够计算一个简单的储能价差案例并指出其未计入的成本。思考：如果光伏每天发电量等于工厂用电量，为什么仍可能需要从电网购电？如果电池容量翻倍但PCS功率不变，哪些能力会提高，哪些不会？下一课将深入电气拓扑、变压器、开关柜及计量保护。"
+          }
+        ]
       }
     ],
     "terms": [
