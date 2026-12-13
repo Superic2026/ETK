@@ -2,8 +2,12 @@
   {
     "module": "energy",
     "day": 1,
-    "title": "能源是什么及其人类文明价值",
+    "title": "现代能源系统：从发电设备到能源运营",
     "paragraphs": [
+      {
+        "zh": "现代能源系统由能源与负荷、转换与储存、电网、信息控制、市场经营五层组成。光伏产生直流电，逆变器将其转换为交流电；储能通过PCS双向转换，BMS负责电池安全边界，EMS负责协调运行。",
+        "en": "Modern energy systems comprise five layers: resources and loads, conversion and storage, networks, information and control, and markets. PV generates DC electricity; inverters convert it to AC. A bidirectional PCS connects storage, while the BMS manages battery safety limits and the EMS coordinates operation."
+      },
       {
         "zh": "能源不是某一种物质，而是人类能够利用来做功、供热或驱动过程的资源与能量载体。能量是描述物理系统状态的量；能源则强调这种能量能否被获取、转换和使用。太阳辐射、煤炭、天然气、风和水流都可以成为能源，但它们的可利用程度取决于技术、地点、时间和成本。",
         "en": "Energy resources are not a single substance but resources and carriers that humans can use to perform work, provide heat or drive processes. Energy is a physical quantity describing a system, whereas an energy resource emphasizes whether that energy can be accessed, converted and used. Solar radiation, coal, natural gas, wind and flowing water can all serve as energy resources, but their usefulness depends on technology, location, timing and cost."
@@ -35,6 +39,10 @@
       {
         "zh": "今日回顾（可选）：能源与电力有什么区别？为什么4 MWh发电量不等于全天可提供1 MW功率？储能为什么有价值却不创造能量？试着用能量流、信息流、资金流描述一个光储项目。",
         "en": "Optional review: What is the difference between energy resources and electricity? Why does 4 MWh of generation not mean that 1 MW is available throughout the day? Why is storage valuable even though it does not create energy? Try describing a solar-plus-storage project through energy, information and financial flows."
+      },
+      {
+        "zh": "案例：假设储能从交流侧充入2 MWh，往返效率90%，以20欧元/MWh买入、150欧元/MWh卖出，则毛收益为1.8×150−2×20＝230欧元，不含其他成本。",
+        "en": "Example: assuming 2 MWh of AC charging energy, 90% round-trip efficiency, a purchase price of EUR 20/MWh and a sale price of EUR 150/MWh, gross proceeds net of energy purchases are EUR 230, excluding other costs."
       }
     ],
     "terms": [
@@ -110,5 +118,202 @@
     "sources": [],
     "status": "introductory",
     "note": "基础原理导读；市场及法规课程另行核实资料。"
+  },
+  {
+    "module": "energy",
+    "day": 2,
+    "title": "现代电网结构、电气拓扑与设备分工",
+    "paragraphs": [
+      {
+        "heading": "电网与站内拓扑",
+        "zh": "电网将发电侧和负荷侧连接起来。输电网络负责远距离输送，配电网络负责向区域用户供电。储能站既可作为负荷充电，也可作为电源放电。",
+        "en": "The grid connects generation and loads. Transmission networks carry electricity over long distances, while distribution networks serve regional consumers. A storage plant can act as either a load or a generator."
+      },
+      {
+        "heading": "典型20kV储能站",
+        "zh": "20kV电网 → 中压开关柜 → 变压器 → 低压开关柜 → PCS → 电池。充放电时能量方向相反。5MW/10MWh站在额定功率下理论持续2小时，实际受SOC窗口、效率和辅助用电影响。",
+        "en": "20 kV grid → medium-voltage switchgear → transformer → low-voltage switchgear → PCS → battery. Energy flows in opposite directions during charging and discharging. A 5 MW/10 MWh plant has a theoretical two-hour duration at rated power, subject to SOC limits, efficiency and auxiliary consumption."
+      },
+      {
+        "heading": "设备分工",
+        "zh": "变压器改变交流电压等级；开关柜容纳开关、保护及母线等设备；断路器切断正常或故障电流；CT和PT分别提供电流和电压测量信号。RMU是环网开关设备，VCB是真空断路器，两者并非互斥分类。",
+        "en": "Transformers change AC voltage levels. Switchgear houses switching, protection and busbar equipment. Circuit breakers interrupt normal or fault currents. CTs and VTs provide current and voltage measurement signals. An RMU is a ring main unit; a VCB is a vacuum circuit breaker. They are not mutually exclusive categories."
+      },
+      {
+        "heading": "为什么升压",
+        "zh": "三相平衡系统中 P=√3×U×I×PF。假设功率因数为1，5MW在690V侧电流约4184A，在20kV侧约144A。升压可以降低同等功率下的电流，从而降低给定电阻上的I²R损耗。实际设计还要考虑短路容量、温升和保护。",
+        "en": "For a balanced three-phase system, P=√3×U×I×PF. At unity power factor, 5 MW requires about 4,184 A at 690 V but only 144 A at 20 kV. Higher voltage reduces current and therefore I²R losses for a given resistance. Design must also account for fault levels, temperature rise and protection."
+      },
+      {
+        "heading": "保护与控制",
+        "zh": "一次设备承载电能，二次设备执行测量、保护与控制。继电保护应独立于EMS完成必要的故障切除；EMS根据电表、PCS和BMS状态执行功率调度，不替代本地安全保护。",
+        "en": "Primary equipment carries electrical energy; secondary equipment performs measurement, protection and control. Protective relays must perform necessary fault clearing independently of the EMS. The EMS dispatches power using meter, PCS and BMS data rather than replacing local safety protection."
+      },
+      {
+        "heading": "工程案例：防逆流",
+        "zh": "工厂负荷300kW、光伏500kW时，理想情况下储能充电200kW即可实现零外送。若CT极性或软件符号配置错误，控制可能反向动作。应由合格人员核对计量方向、接线和点表，禁止带电开路CT二次侧。",
+        "en": "With a 300 kW factory load and 500 kW PV output, charging storage at 200 kW ideally achieves zero export. Incorrect CT polarity or software sign conventions can reverse control actions. Qualified personnel should verify metering direction, wiring and register maps; never open an energized CT secondary circuit."
+      },
+      {
+        "heading": "工程案例：变压器选型",
+        "zh": "1.75MW PCS在功率因数0.9时需要约1944kVA，在0.8时需要2188kVA。2100kVA变压器在后一工况下不能持续承载该视在功率。还需核实PCS的P-Q能力曲线、环境降额和损耗。",
+        "en": "A 1.75 MW PCS requires about 1,944 kVA at a power factor of 0.9 and 2,188 kVA at 0.8. A 2,100 kVA transformer cannot continuously support the latter apparent power. Check the PCS P-Q capability curve, environmental derating and losses."
+      },
+      {
+        "heading": "项目交付与商业价值",
+        "zh": "项目启动时索取电气单线图、通信拓扑、设备清单、数据表、点表、保护方案和并网协议。标准化20MW站可能比异构1MW微电网更容易集成；报价应考虑接口数量、控制复杂性和验收范围，而不只是MW。",
+        "en": "Request the single-line diagram, communication topology, equipment list, datasheets, register maps, protection scheme and grid connection agreement. A standardized 20 MW plant may be easier to integrate than a heterogeneous 1 MW microgrid. Pricing should reflect interface count, control complexity and acceptance scope, not merely MW."
+      },
+      {
+        "heading": "复习与交流",
+        "zh": "为什么升压能降低电流？为什么EMS不能代替继电保护？请用英文向客户索取单线图，并解释计量边界与控制边界的区别。",
+        "en": "Why does stepping up voltage reduce current? Why cannot an EMS replace protective relays? Ask a customer for a single-line diagram in English and explain the difference between metering and control boundaries."
+      }
+    ],
+    "terms": [
+      {
+        "en": "transformer",
+        "ipa": "trænsˈfɔːrmər",
+        "zh": "变压器",
+        "coll": "step-up transformer",
+        "example": "The transformer steps up the voltage."
+      },
+      {
+        "en": "switchgear",
+        "ipa": "ˈswɪtʃɡɪr",
+        "zh": "开关设备",
+        "coll": "medium-voltage switchgear",
+        "example": "The switchgear connects the transformer to the grid."
+      },
+      {
+        "en": "circuit breaker",
+        "ipa": "ˈsɜːrkɪt ˌbreɪkər",
+        "zh": "断路器",
+        "coll": "trip a circuit breaker",
+        "example": "The circuit breaker interrupts fault current."
+      },
+      {
+        "en": "busbar",
+        "ipa": "ˈbʌzbɑːr",
+        "zh": "母线",
+        "coll": "common busbar",
+        "example": "Both branches connect to a common busbar."
+      },
+      {
+        "en": "feeder",
+        "ipa": "ˈfiːdər",
+        "zh": "馈线",
+        "coll": "distribution feeder",
+        "example": "The feeder supplies the factory."
+      },
+      {
+        "en": "topology",
+        "ipa": "təˈpɑːlədʒi",
+        "zh": "拓扑",
+        "coll": "electrical topology",
+        "example": "Please confirm the electrical topology."
+      },
+      {
+        "en": "transmission",
+        "ipa": "trænzˈmɪʃən",
+        "zh": "输电",
+        "coll": "transmission network",
+        "example": "The transmission network carries bulk power."
+      },
+      {
+        "en": "distribution",
+        "ipa": "ˌdɪstrɪˈbjuːʃən",
+        "zh": "配电",
+        "coll": "distribution network",
+        "example": "The plant connects to the distribution network."
+      },
+      {
+        "en": "bidirectional",
+        "ipa": "ˌbaɪdəˈrekʃənəl",
+        "zh": "双向的",
+        "coll": "bidirectional converter",
+        "example": "The PCS enables bidirectional power flow."
+      },
+      {
+        "en": "isolation",
+        "ipa": "ˌaɪsəˈleɪʃən",
+        "zh": "隔离",
+        "coll": "electrical isolation",
+        "example": "Electrical isolation is essential for maintenance."
+      },
+      {
+        "en": "metering",
+        "ipa": "ˈmiːtərɪŋ",
+        "zh": "计量",
+        "coll": "metering point",
+        "example": "Confirm the metering point."
+      },
+      {
+        "en": "polarity",
+        "ipa": "poʊˈlærəti",
+        "zh": "极性",
+        "coll": "CT polarity",
+        "example": "Incorrect CT polarity can reverse the reading."
+      },
+      {
+        "en": "apparent power",
+        "ipa": "əˈpærənt ˈpaʊər",
+        "zh": "视在功率",
+        "coll": "rated apparent power",
+        "example": "The transformer is rated by apparent power."
+      },
+      {
+        "en": "reactive power",
+        "ipa": "riˈæktɪv ˈpaʊər",
+        "zh": "无功功率",
+        "coll": "reactive power support",
+        "example": "The PCS can provide reactive power support."
+      },
+      {
+        "en": "power factor",
+        "ipa": "ˈpaʊər ˈfæktər",
+        "zh": "功率因数",
+        "coll": "unity power factor",
+        "example": "Current increases as power factor falls."
+      },
+      {
+        "en": "constraint",
+        "ipa": "kənˈstreɪnt",
+        "zh": "约束",
+        "coll": "operating constraint",
+        "example": "The EMS respects operating constraints."
+      },
+      {
+        "en": "commissioning",
+        "ipa": "kəˈmɪʃənɪŋ",
+        "zh": "调试投运",
+        "coll": "site commissioning",
+        "example": "We verify the signals during commissioning."
+      },
+      {
+        "en": "integration",
+        "ipa": "ˌɪntɪˈɡreɪʃən",
+        "zh": "集成",
+        "coll": "system integration",
+        "example": "System integration requires accurate register maps."
+      },
+      {
+        "en": "compatibility",
+        "ipa": "kəmˌpætəˈbɪləti",
+        "zh": "兼容性",
+        "coll": "protocol compatibility",
+        "example": "We need to verify protocol compatibility."
+      },
+      {
+        "en": "single-line diagram",
+        "ipa": "ˈsɪŋɡəl laɪn ˈdaɪəɡræm",
+        "zh": "单线图",
+        "coll": "updated single-line diagram",
+        "example": "Could you share the updated single-line diagram?"
+      }
+    ],
+    "sources": [],
+    "status": "published",
+    "note": "根据已推送课程重建；案例参数为教学假设。"
   }
 ]
